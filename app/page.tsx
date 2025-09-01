@@ -1,8 +1,7 @@
-// app/products/page.tsx
+import React from 'react';
 import Image from "next/image";
 import devicesData from "@/data/response.json";
 
-// Shape we actually render with — keeps TypeScript happy even if JSON is messy
 export type Device = {
   id: string;
   name: string;
@@ -12,12 +11,10 @@ export type Device = {
   image: string;
 };
 
-// Pull raw list from the uploaded JSON safely
 const raw: any[] = Array.isArray((devicesData as any)?.data?.devices)
   ? ((devicesData as any).data.devices as any[])
   : [];
 
-// Normalize every record to our Device type
 const products: Device[] = raw.map((d, i) => ({
   id: String(d?.newDeviceId ?? d?.oldDeviceId ?? i),
   name: (d?.deviceName ?? "Unknown Device") as string,
@@ -41,8 +38,8 @@ const formatNGN = (p: number | null) =>
 
 export default function Page() {
   return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold mb-6">Products</h1>
+    <div className="p-6 text-black">
+      <h1 className="text-3xl font-bold mb-6 text-center">Products</h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {products.map((device) => (
