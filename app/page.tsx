@@ -1,16 +1,7 @@
 import Image from "next/image";
-import devicesData from "@/data/response.json";
+import devicesData from "@/data/response.json"; 
 
-export type Device = {
-  id: string;
-  name: string;
-  brand: string;
-  model: string;
-  price: number | null;
-  image: string;
-};
-
-type RawDevice = {
+interface RawDevice {
   newDeviceId?: string | number;
   oldDeviceId?: string | number;
   deviceName?: string;
@@ -18,12 +9,21 @@ type RawDevice = {
   deviceModelNumber?: string;
   price?: number;
   imageLink?: string;
-};
+}
 
-const raw: RawDevice[] = (devicesData as { data?: { devices?: RawDevice[] } })
-  ?.data?.devices || [];
+interface Device {
+  id: string;
+  name: string;
+  brand: string;
+  model: string;
+  price: number | null;
+  image: string;
+}
 
-const products: Device[] = raw.map((d, i) => ({
+const rawDevices: RawDevice[] =
+  (devicesData as { data?: { devices?: RawDevice[] } }).data?.devices ?? [];
+
+const products: Device[] = rawDevices.map((d, i) => ({
   id: String(d.newDeviceId ?? d.oldDeviceId ?? i),
   name: d.deviceName ?? "Unknown Device",
   brand: d.deviceManufacturer ?? "Unknown Brand",
@@ -44,7 +44,7 @@ const formatNGN = (p: number | null) =>
 export default function Page() {
   return (
     <div className="p-6 pt-8 md:px-40">
-      <h1 className="text-3xl font-bold mb-6 text-center">Products</h1>
+      <h1 className="text-3xl font-bold mb-6">Products</h1>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {products.map((device) => (
@@ -59,10 +59,11 @@ export default function Page() {
               height={200}
               className="rounded-lg object-contain"
             />
-              <h2 className="text-lg font-semibold mt-3">{device.name}</h2>
-              <p className="text-gray-500 text-sm">{device.brand}</p>
-              <p className="text-gray-700 text-sm">{device.model}</p>
-              <p className="text-xl font-bold mt-2">{formatNGN(device.price)}</p>
+
+            <h2 className="text-lg font-semibold mt-3">{device.name}</h2>
+            <p className="text-gray-500 text-sm">{device.brand}</p>
+            <p className="text-gray-700 text-sm">{device.model}</p>
+            <p className="text-xl font-bold mt-2">{formatNGN(device.price)}</p>
           </div>
         ))}
       </div>
